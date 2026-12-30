@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV evaluation skill</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid; cursor: pointer; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #8886; border-radius: 8px; padding: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CV evaluation skill</h1>
+  <button id="copy" type="button" disabled>Copy</button>
+</header>
+<p>Evaluate, score or rank CVs against any job, in any industry. It asks for the job first, scores only on evidence from the CV, and leaves the hiring decision to a person. Copy it into <code>cv-evaluation/SKILL.md</code> in your agent's skills folder.</p>
+<pre id="skill">Loading…</pre>
+<script>
+  const box = document.getElementById("skill");
+  const button = document.getElementById("copy");
+  fetch("SKILL.md")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((text) => { box.textContent = text; button.disabled = false; })
+    .catch(() => { box.textContent = "The file could not be loaded. Open SKILL.md directly."; });
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(box.textContent);
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(box);
+      button.textContent = "Press Ctrl+C";
+    }
+    setTimeout(() => (button.textContent = "Copy"), 2000);
+  });
+</script>
+</body>
+</html>
